@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a14">
+<title>City Walk 3D — 街を散策する</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Three.js を importmap で読み込み -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <!-- ローディング画面 -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="loader-title">CITY&nbsp;WALK&nbsp;<span>3D</span></div>
+      <div class="loader-sub">街を散策する</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+      <div class="loader-status" id="loader-status">シーンを構築中...</div>
+    </div>
+  </div>
+
+  <!-- スタート画面 -->
+  <div id="start-screen" class="hidden">
+    <div class="start-card">
+      <h1 class="start-title">CITY WALK <span>3D</span></h1>
+      <p class="start-desc">夜の街を自由に歩きまわり、行き交う人々に話しかけてみよう。</p>
+      <div class="start-controls">
+        <div class="ctrl-block">
+          <span class="ctrl-head"><i class="ic-pc"></i> PC操作</span>
+          <ul>
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</li>
+            <li><kbd>マウス</kbd> 視点</li>
+            <li><kbd>Shift</kbd> ダッシュ</li>
+            <li><kbd>E</kbd> 会話する</li>
+          </ul>
+        </div>
+        <div class="ctrl-block">
+          <span class="ctrl-head"><i class="ic-mb"></i> スマホ操作</span>
+          <ul>
+            <li>左スティック 移動</li>
+            <li>画面右ドラッグ 視点</li>
+            <li><b>RUN</b>ボタン ダッシュ</li>
+            <li><b>話す</b>ボタン 会話</li>
+          </ul>
+        </div>
+      </div>
+      <button id="start-btn" class="start-btn">散策をはじめる</button>
+      <p class="start-note">※ スマホWebGLで動作する範囲で映像表現を最大化しています。</p>
+    </div>
+  </div>
+
+  <!-- ゲームHUD -->
+  <div id="hud" class="hidden">
+    <div id="info-panel">
+      <div class="info-row"><span class="info-label">FPS</span><span id="fps-val">--</span></div>
+      <div class="info-row"><span class="info-label">時刻</span><span id="time-val">--:--</span></div>
+      <div class="info-row"><span class="info-label">人々</span><span id="npc-val">--</span></div>
+    </div>
+
+    <button id="settings-btn" class="round-btn" title="設定" aria-label="設定">⚙</button>
+
+    <!-- 設定パネル -->
+    <div id="settings-panel" class="hidden">
+      <h3>設定</h3>
+      <label class="set-row">
+        <span>昼 / 夜</span>
+        <input type="range" id="time-slider" min="0" max="100" value="78">
+      </label>
+      <label class="set-row toggle">
+        <span>ブルーム</span>
+        <input type="checkbox" id="toggle-bloom" checked>
+      </label>
+      <label class="set-row toggle">
+        <span>アンビエントオクルージョン</span>
+        <input type="checkbox" id="toggle-ao" checked>
+      </label>
+      <label class="set-row toggle">
+        <span>リアルタイム影</span>
+        <input type="checkbox" id="toggle-shadow" checked>
+      </label>
+      <label class="set-row">
+        <span>解像度スケール</span>
+        <input type="range" id="res-slider" min="50" max="100" value="100">
+      </label>
+      <button id="close-settings" class="mini-btn">閉じる</button>
+    </div>
+
+    <!-- 中央の照準/操作ヒント -->
+    <div id="interact-hint" class="hidden"><span id="interact-hint-text">近くの人に話しかける</span></div>
+
+    <!-- 会話ウィンドウ -->
+    <div id="dialogue" class="hidden">
+      <div class="dlg-name" id="dlg-name">名前</div>
+      <div class="dlg-text" id="dlg-text">……</div>
+      <button class="dlg-next" id="dlg-next">つづける ▶</button>
+    </div>
+
+    <!-- モバイル: 移動スティック -->
+    <div id="joystick-zone">
+      <div id="joystick-base"><div id="joystick-knob"></div></div>
+    </div>
+
+    <!-- モバイル: アクションボタン -->
+    <div id="mobile-actions">
+      <button id="btn-run" class="action-btn">RUN</button>
+      <button id="btn-talk" class="action-btn talk">話す</button>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
